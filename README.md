@@ -1,6 +1,6 @@
 # Qatar Chat Watcher
 
-Qatar Chat Watcher is a small macOS tool that keeps retrying the Qatar Airways live chat in Google Chrome until a real chat session opens, then alerts you with a notification and a beep.
+Qatar Chat Watcher is a small tool that keeps retrying the Qatar Airways live chat until a real chat session opens, then alerts you with a beep.
 
 This project is Qatar-specific on purpose. It is meant for the Qatar Airways help page and live chat widget.
 
@@ -10,7 +10,7 @@ This README is written for someone with zero coding experience.
 
 If you can:
 
-- open Terminal
+- open Terminal, PowerShell, or Command Prompt
 - copy and paste a command
 - keep Google Chrome open
 
@@ -19,8 +19,7 @@ then you can use this tool.
 ## What this tool does
 
 - Works with the Qatar Airways help page.
-- Uses your current Google Chrome tab by default.
-- Clicks the Qatar live chat entry point over and over.
+- Keeps clicking the Qatar live chat entry point.
 - Detects common busy or unavailable chat states.
 - Tries to close the failed chat popup and retry.
 - Alerts you when the chat looks connected.
@@ -32,15 +31,18 @@ then you can use this tool.
 - It does not use your private information.
 - It does not need your Qatar booking details to run.
 
+## Which script should I use?
+
+- Mac: `qatar_chat_watcher.py`
+- Windows: `qatar_chat_watcher_windows.py`
+
 ## Before you start
 
 You need:
 
-- a Mac
+- a Mac or Windows computer
 - Google Chrome
 - Python 3
-
-Python 3 is already installed on many Macs. If you are not sure, the steps below will tell you exactly what to do.
 
 ## Step-by-step setup
 
@@ -50,20 +52,34 @@ If someone sent you this folder already, you can skip this step.
 
 If you downloaded it from GitHub, place the folder somewhere easy to find, like your Desktop.
 
-### 2. Open Terminal
+### 2. Open a command window
 
-To open Terminal:
+On Mac:
 
 1. Press `Command + Space`
 2. Type `Terminal`
 3. Press `Return`
 
+On Windows:
+
+1. Press `Windows`
+2. Type `PowerShell`
+3. Press `Enter`
+
 ### 3. Go into the project folder
 
 If the folder is on your Desktop and named `qatar-chat-watcher`, run:
 
+On Mac:
+
 ```bash
 cd ~/Desktop/qatar-chat-watcher
+```
+
+On Windows:
+
+```powershell
+cd $HOME\Desktop\qatar-chat-watcher
 ```
 
 If your folder has a different name or location, change the path to match.
@@ -76,67 +92,84 @@ Open Google Chrome and go to:
 
 Stay on the page where the live chat button is shown.
 
-### 5. Start the watcher
+## Mac instructions
 
-Run this command in Terminal:
+Run:
 
 ```bash
 python3 qatar_chat_watcher.py
 ```
 
-The script will use your current Chrome tab and start retrying every 10 seconds by default.
+The Mac script uses your current Chrome tab.
+
+If you want the script to open the Qatar page itself:
+
+```bash
+python3 qatar_chat_watcher.py --open-page
+```
+
+The first time you run the Mac script, macOS may ask if Terminal is allowed to control Google Chrome. If you see that prompt, click `OK` or `Allow`.
+
+## Windows instructions
+
+The Windows script needs one extra setup step.
+
+### 1. Install the Windows dependency
+
+Run:
+
+```powershell
+python -m pip install -r requirements-windows.txt
+python -m playwright install chrome
+```
+
+### 2. Start the Windows watcher
+
+Run:
+
+```powershell
+python qatar_chat_watcher_windows.py
+```
+
+The Windows script opens its own Chrome window with a local browser profile stored in this project folder.
 
 ## What you should expect
 
-When it is running, Terminal will print status updates such as:
+When it is running, the script will print updates such as:
 
 - it clicked the chat button
 - it found the busy state
 - it closed the widget and retried
 - it detected that an agent or real chat session appeared
 
-When a chat session appears, macOS will notify you and play a beep.
-
-## First-run permission prompts
-
-The first time you run the script, macOS may ask if Terminal is allowed to control Google Chrome.
-
-If you see that prompt:
-
-- click `OK` or `Allow`
-
-Without that permission, the script cannot click the chat for you.
-
-## If the script does not use your current tab
-
-By default, it uses the current Chrome tab.
-
-If you want the script to open the Qatar page itself, run:
-
-```bash
-python3 qatar_chat_watcher.py --open-page
-```
+When a chat session appears, the script will alert you with a beep.
 
 ## Useful commands
 
 Run more often or less often:
 
+Mac:
+
 ```bash
 python3 qatar_chat_watcher.py --interval 10
 ```
 
-Open the Qatar page automatically first:
+Windows:
+
+```powershell
+python qatar_chat_watcher_windows.py --interval 10
+```
+
+Open the Qatar page automatically first on Mac:
 
 ```bash
 python3 qatar_chat_watcher.py --open-page --url "https://www.qatarairways.com/en-us/help.html"
 ```
 
-If Qatar changes the busy message text in the future:
+Use Microsoft Edge instead of Chrome on Windows:
 
-```bash
-python3 qatar_chat_watcher.py \
-  --blocked-text "agents are busy" \
-  --timer-text "estimated wait time"
+```powershell
+python qatar_chat_watcher_windows.py --browser msedge
 ```
 
 ## Troubleshooting
@@ -147,11 +180,7 @@ Make sure:
 
 - Google Chrome is open
 - you are on the Qatar help page
-- you allowed macOS automation permissions
-
-### Terminal says `python3: command not found`
-
-Install Python 3 first, then try again.
+- you allowed automation permissions on Mac
 
 ### The script keeps retrying
 
@@ -159,11 +188,14 @@ That usually means the live chat is still unavailable or the widget is still sho
 
 ### You want to stop the script
 
-Press `Control + C` in Terminal.
+Press `Control + C`.
 
 ## Files in this project
 
-- `qatar_chat_watcher.py`: the main script
+- `qatar_chat_watcher.py`: the macOS script
+- `qatar_chat_watcher_windows.py`: the Windows script
+- `requirements-windows.txt`: the Windows dependency list
+- `manual_test_fixture.html`: a local test page for manual checks
 - `README.md`: these instructions
 
 ## Privacy
@@ -175,8 +207,4 @@ This repository does not need your:
 - phone number
 - booking reference
 
-Do not paste personal travel details into the code before uploading it to GitHub.
-
-## License
-
-Add a license before publishing if you want other people to reuse or modify it.
+Do not paste personal travel details into the code before uploading it anywhere.

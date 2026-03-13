@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Qatar Chat Watcher Test Fixture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      iframe {
+        width: 420px;
+        height: 420px;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Manual Test Fixture</h1>
+    <p>The watcher should close the first failed chat popup, then detect the connected state on the second attempt.</p>
+    <iframe
+      id="chat-frame"
+      srcdoc='
+        <!doctype html>
+        <html>
+          <head>
+            <meta charset="utf-8" />
+            <style>
+              body { font-family: Arial, sans-serif; margin: 0; padding: 16px; }
+              #conversation { width: 360px; border: 1px solid #999; display: none; position: relative; background: white; }
+              #btn-iframe-chat-close { position: absolute; top: 8px; right: 8px; }
+              .messages-container { display: none; padding: 48px 16px 16px; }
+              #waitingpnlmain { display: none; padding: 48px 16px 16px; }
+            </style>
+          </head>
+          <body>
+            <button id="launch-chat">Let’s chat</button>
+            <div id="conversation" class="no-intro">
+              <button class="chat-close-btn pull-right" id="btn-iframe-chat-close" title="Close">X</button>
+              <div class="messages-container">
+                <div id="agent-message">Welcome to Qatar Airways. How can I help you?</div>
+              </div>
+              <div id="waitingpnlmain" class="unavailablechatpnl">
+                <ul class="txtcnt">
+                  <li class="txtmast">Our Live Chat is currently experiencing a high volume of enquiries.</li>
+                  <li class="txtsub">To connect with us, please give us a call and we will be happy to help with anything you need.</li>
+                  <li><button id="btn_chat_contactus">Find contact number</button></li>
+                </ul>
+              </div>
+            </div>
+            <script>
+              (function () {
+                var launches = 0;
+                var launch = document.getElementById("launch-chat");
+                var conversation = document.getElementById("conversation");
+                var waiting = document.getElementById("waitingpnlmain");
+                var messages = document.querySelector(".messages-container");
+                var close = document.getElementById("btn-iframe-chat-close");
+
+                launch.addEventListener("click", function () {
+                  launches += 1;
+                  conversation.style.display = "block";
+                  if (launches === 1) {
+                    waiting.style.display = "block";
+                    messages.style.display = "none";
+                  } else {
+                    waiting.style.display = "none";
+                    messages.style.display = "block";
+                  }
+                });
+
+                close.addEventListener("click", function () {
+                  conversation.style.display = "none";
+                  waiting.style.display = "none";
+                  messages.style.display = "none";
+                });
+              })();
+            </script>
+          </body>
+        </html>'
+    ></iframe>
+  </body>
+</html>
