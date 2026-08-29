@@ -79,7 +79,7 @@ cd ~/Desktop/qatar-chat-watcher
 On Windows:
 
 ```powershell
-cd $HOME\Desktop\qatar-chat-watcher
+cd "$HOME\Desktop\qatar-chat-watcher"
 ```
 
 If your folder has a different name or location, change the path to match.
